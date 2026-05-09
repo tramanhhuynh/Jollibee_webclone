@@ -18,6 +18,20 @@ public class HomeController : Controller
         _logger = logger;
         _context = context;
     }
+    //public HomeController(ICartService cartService)
+    //{
+    //    _cartService = cartService;
+    //}
+    //public IActionResult Index()
+    //{
+    //    // Gọi hàm GetCartCount
+    //    int cartCount = _cartService.GetCartCount();
+
+    //    // Truyền qua ViewBag để hiển thị ở View
+    //    ViewBag.CartCount = cartCount;
+
+    //    return View();
+    //}
 
     public async Task<IActionResult> Index()
     {
@@ -48,6 +62,7 @@ public class HomeController : Controller
             ViewBag.LatestNews = newsForView;
             ViewBag.TotalNewsInDB = totalCount;
             ViewBag.PublishedNewsInDB = publishedCount;
+
 
             // Kiểm tra và hiển thị modal voucher reward nếu có
             var voucherRewardDataJson = TempData["VoucherRewardData"]?.ToString();
